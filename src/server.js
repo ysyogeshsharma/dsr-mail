@@ -15,6 +15,4 @@ app.use("/mail", mailPreview);
 
 app.get("/", (req,res)=> res.send("server is running healthy") );
 
-app.listen(port, () => {
-  console.log("✅ Server running ", port);
-});
+export default app;
