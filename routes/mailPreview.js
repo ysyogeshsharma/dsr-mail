@@ -1,7 +1,7 @@
 import express from "express";
-import { getAllTodayPushes } from "../services/summarizeDiff.js";
-import { generateDSR } from "../services/dsrTemplate.js";
-import { sendDSRMail } from "../services/mailService.js";
+import { getAllTodayPushes } from "../src/services/summarizeDiff.js";
+import { generateDSR } from "../src/services/dsrTemplate.js";
+import { sendDSRMail } from "../src/services/mailService.js";
 
 const router = express.Router();
 let lastGeneratedDSR = null;

@@ -5,7 +5,7 @@ import nodeExternals from "webpack-node-externals";
 export default {
   target: "node", // Tell Webpack it's a Node app
   mode: "production",
-  entry: "./src/server.js", // your entry file
+  entry: "./server.js", // your entry file
   output: {
     path: path.resolve("dist"),
     filename: "server.js",

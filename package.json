@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "webpack",
+    "dev": "node server.js",
     "start": "node dist/server.js"
   },
   "keywords": [],

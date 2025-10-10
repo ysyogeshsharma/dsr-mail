@@ -1,6 +1,6 @@
 import express from "express";
 import path from "path";
-import mailPreview from "./src/routes/mailPreview.js";
+import mailPreview from "./routes/mailPreview.js";
 
 const app = express();
 const __dirname = path.resolve();
