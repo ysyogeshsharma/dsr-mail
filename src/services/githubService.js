@@ -28,6 +28,7 @@ export async function getRepos() {
 
 export async function getTodayCommits(repo) {
   const since = new Date();
+  // since.setDate(since.getDate()-1);
   since.setUTCHours(0, 0, 0, 0);
   const sinceISO = since.toISOString();
   try {

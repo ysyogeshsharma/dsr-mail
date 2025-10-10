@@ -4,13 +4,13 @@ import { generateDSR } from "../services/dsrTemplate.js";
 import { sendDSRMail } from "../services/mailService.js";
 
 const router = express.Router();
+let lastGeneratedDSR = null;
 
-// ✅ PREVIEW ROUTE
 router.get("/preview", async (req, res) => {
   try {
     const pushes = await getAllTodayPushes();
     const dsrHTML = generateDSR(pushes);
-
+    lastGeneratedDSR = dsrHTML;
     res.render("emailPreview", {
       date: new Date().toLocaleDateString("en-IN", {
         day: "2-digit",
@@ -18,6 +18,7 @@ router.get("/preview", async (req, res) => {
         year: "numeric",
       }),
       summary: dsrHTML,
+      receiverEmail: process.env.RECEIVER_EMAIL,
     });
   } catch (error) {
     console.error("⚠️ Error rendering preview:", error.message);
@@ -25,7 +26,6 @@ router.get("/preview", async (req, res) => {
   }
 });
 
-// ✅ SEND MAIL ROUTE
 router.post("/send", async (req, res) => {
   try {
     const { password } = req.body;
@@ -36,10 +36,11 @@ router.post("/send", async (req, res) => {
         .json({ success: false, message: "Unauthorized: Invalid password" });
     }
 
-    const pushes = await getAllTodayPushes();
-    const report = generateDSR(pushes);
+    if (!lastGeneratedDSR)
+    return res.status(400).json({ success: false, message: "No DSR preview found" });
 
-    await sendDSRMail(report);
+    await sendDSRMail(lastGeneratedDSR);
+    lastGeneratedDSR = null;
 
     res.json({ success: true, message: "DSR email sent successfully" });
   } catch (err) {
